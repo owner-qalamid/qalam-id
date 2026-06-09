@@ -1,0 +1,61 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  type-check:
+    name: Type Check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: "npm"
+
+      - run: npm ci
+
+      - run: npx tsc --noEmit
+        working-directory: packages/utils
+
+      - run: npx tsc --noEmit
+        working-directory: packages/ui
+
+      - run: npx tsc --noEmit
+        working-directory: packages/auth
+
+      - run: npx tsc --noEmit
+        working-directory: packages/database
+
+      - run: npx tsc --noEmit
+        working-directory: apps/landing
+
+      - run: npx tsc --noEmit
+        working-directory: apps/web
+
+      - run: npx tsc --noEmit
+        working-directory: apps/owner
+
+      - run: npx tsc --noEmit
+        working-directory: apps/core
+
+      - run: npx tsc --noEmit
+        working-directory: apps/jamaah
+
+  lint:
+    name: Lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: "npm"
+      - run: npm ci
+      - run: npx turbo lint
+        continue-on-error: true
