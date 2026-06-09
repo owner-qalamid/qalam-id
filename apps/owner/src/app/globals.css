@@ -1,0 +1,58 @@
+@import 'tailwindcss';
+@import '@qalam/config/tailwind.css';
+
+/* ─── Qalam Dark Theme (Teal — Admin Panel) ─── */
+@theme {
+  --color-background: #0f172a;
+  --color-foreground: #e2e8f0;
+
+  --color-muted: #1e293b;
+  --color-muted-foreground: #94a3b8;
+
+  --color-popover: #1e293b;
+  --color-popover-foreground: #e2e8f0;
+
+  --color-card: #1e293b;
+  --color-card-foreground: #e2e8f0;
+
+  --color-border: #334155;
+  --color-input: #334155;
+
+  --color-primary: #14b8a6;
+  --color-primary-foreground: #0f172a;
+
+  --color-secondary: #334155;
+  --color-secondary-foreground: #e2e8f0;
+
+  --color-accent: #334155;
+  --color-accent-foreground: #e2e8f0;
+
+  --color-destructive: #ef4444;
+  --color-destructive-foreground: #f8fafc;
+
+  --color-ring: #14b8a6;
+
+  --color-sidebar: #0c1222;
+  --color-sidebar-foreground: #cbd5e1;
+  --color-sidebar-accent: #14b8a6;
+  --color-sidebar-accent-foreground: #0f172a;
+  --color-sidebar-border: #1e293b;
+  --color-sidebar-ring: #14b8a6;
+
+  --radius: 0.5rem;
+}
+
+/* ─── Base styles ─── */
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-feature-settings:
+      'rlig' 1,
+      'calt' 1;
+  }
+}

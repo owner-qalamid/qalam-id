@@ -1,0 +1,15 @@
+@import 'tailwindcss';
+@import '@qalam/config/tailwind.css';
+
+/* ── Custom utilities ── */
+@layer components {
+  .container-qalam {
+    @apply mx-auto max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+  .section-title {
+    @apply text-3xl font-bold text-qalam-800 sm:text-4xl;
+  }
+  .section-subtitle {
+    @apply mt-4 max-w-2xl text-lg text-gray-600;
+  }
+}

@@ -1,0 +1,4 @@
+@import "tailwindcss";
+@import "@qalam/config/tailwind.css";
+
+/* Core-specific overrides only — inherits all theme tokens from @qalam/config */
