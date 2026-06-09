@@ -38,6 +38,9 @@ playwright-report/
 # Drizzle
 drizzle/meta/
 
+# Hermes
+.hermes/
+
 # Misc
 *.tsbuildinfo
 next-env.d.ts
